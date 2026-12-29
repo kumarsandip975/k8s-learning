@@ -1,7 +1,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: web-config
+  name: web-html
 data:
-  APP_NAME: "Sandip Web"
-  APP_ENV: "learning"
+  index.html: |
+    <h1>Welcome to nginx! this is test1</h1>
+    <p>If you see this page, the nginx web server is successfully installed and working.</p>
+    <p>Thank you for using nginx.</p>
