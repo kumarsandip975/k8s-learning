@@ -20,3 +20,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: web-config
+          volumeMounts:
+            - name: html
+                mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html
+          configMap:
+          name: web-html
