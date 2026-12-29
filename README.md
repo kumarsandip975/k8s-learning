@@ -1,6 +1,13 @@
 # k8s-learning
 My Learning k8s learning
 
+##commit via PR
+git checkout main && git pull
+git checkout -b improve-readme
+git add README.md
+git commit -m "Document project in README"
+git push -u origin improve-readme
+
 ##GIT PULL AND PUSH
 git checkout main
 git pull
