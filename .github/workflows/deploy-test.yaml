@@ -20,3 +20,9 @@ jobs:
         run: |
           kubectl get pods
           kubectl exec deployment/web -- printenv APP_NAME APP_ENV
+      - name: Test web page
+        run: |
+          kubectl port-forward service/web 8080:80 &
+          sleep 5
+          curl -s http://localhost:8080
+          curl -s http://localhost:8080 | grep "test1"
