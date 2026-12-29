@@ -1,0 +1,22 @@
+name: Deploy to test cluster
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create kind cluster
+        uses: helm/kind-action@v1
+      - name: Deploy app
+        run: |
+          kubectl apply -f config.yaml
+          kubectl apply -f web.yaml
+      - name: Wait for rollout
+        run: kubectl rollout status deployment/web --timeout=120s
+      - name: Verify pods and config
+        run: |
+          kubectl get pods
+          kubectl exec deployment/web -- printenv APP_NAME APP_ENV
